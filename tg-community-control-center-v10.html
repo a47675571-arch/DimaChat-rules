@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>TG Community — Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2d;--panel2:#17243b;--line:#293a59;--text:#eef4ff;--muted:#a9b8d1;--blue:#77aaff;--cyan:#6fe1df;--green:#73dfb0;--yellow:#ffd47d;--red:#ff7c89;--shadow:0 16px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#203d66 0%,transparent 60%),radial-gradient(700px 400px at -10% 10%,#192b4b 0%,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}
+.top{padding:24px clamp(14px,4vw,42px);border-bottom:1px solid var(--line);background:#090e1bdc;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:14px;max-width:1450px;margin:auto}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#477ed2,#39b9b2);font-weight:900;font-size:20px;box-shadow:0 8px 24px #347fc655}.brand h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.topright{margin-left:auto;display:flex;gap:8px;align-items:center}.status{border:1px solid #315d56;color:var(--green);background:#12332d;padding:6px 10px;border-radius:99px;font-size:12px}
+.layout{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+.sidebar{align-self:start;position:sticky;top:12px;background:#0e1728d9;border:1px solid var(--line);border-radius:18px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
+.navtitle{padding:8px 10px;color:#8195b5;font-size:11px;text-transform:uppercase;letter-spacing:1.3px;font-weight:800}
+.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#c5d2e7;margin:2px 0}
+.navbtn:hover{background:#1b2b45}.navbtn.active{background:linear-gradient(100deg,#244c80,#1b385e);border-color:#3c659a;color:#fff}.navbtn span:first-child{width:22px;text-align:center}
+main{min-width:0}.page{display:none}.page.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.heading{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;margin:3px 0 16px;flex-wrap:wrap}.heading h2{margin:0;font-size:clamp(23px,3vw,30px)}.heading p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+.card{background:linear-gradient(145deg,#142139ed,#0f192bed);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 8px;font-size:16px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.metric{font-size:30px;font-weight:850;letter-spacing:-1px;margin-top:3px}.metriclabel{color:var(--muted);font-size:12px}.metricrow{display:flex;justify-content:space-between;align-items:center}.metricicon{width:38px;height:38px;border-radius:12px;background:#20395d;display:grid;place-items:center;font-size:18px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#1a2a44;color:var(--text);font-weight:650}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(110deg,#3269ad,#28558d);border-color:#4c83c4}.btn.green{background:#174a3b;border-color:#337b64}.btn.red{background:#48232e;border-color:#814452}.btn.ghost{background:transparent}.btn.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,textarea,select{width:100%;border:1px solid #344765;background:#0a1424;color:var(--text);border-radius:10px;padding:10px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #77aaff22}textarea{min-height:90px;resize:vertical}label{display:block;font-size:13px;color:#d4e0f2;font-weight:650;margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #344b6b;background:#1b2d49;color:#cfe1ff;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:750}.pill.green{background:#12352c;border-color:#28634f;color:#83e5bb}.pill.yellow{background:#392e18;border-color:#725b2a;color:#ffdc91}.pill.red{background:#3d2029;border-color:#75404b;color:#ffabb3}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #293a596e;vertical-align:top}th{background:#172640;color:#b9c9e2;font-size:12px;text-transform:uppercase;letter-spacing:.5px}td{font-size:13px}tr:last-child td{border-bottom:0}
+.stack{display:grid;gap:9px}.rowitem{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #293a596e}.rowitem:last-child{border:0}.num{flex:0 0 30px;height:30px;border-radius:9px;background:#263f63;display:grid;place-items:center;color:#dceaff;font-weight:800}.rowitem p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.notice{border:1px solid #715c30;background:#2c2619;color:#ffe4aa;border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}.info{border-color:#315c83;background:#142b43;color:#cce5ff}.dangerbox{border-color:#75414b;background:#351f2a;color:#ffd2d7}
+.searchbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.searchbar input{flex:1}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #3b4e6d;border-radius:12px}
+.rulecategory{margin:15px 0 8px;color:#8fbaff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.chiprow{display:flex;gap:7px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:14px 0}
+footer{max-width:1450px;margin:auto;padding:5px 18px 30px;text-align:center;color:#7f91ad;font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7f2ff;color:#10213a;padding:10px 15px;border-radius:10px;box-shadow:var(--shadow);z-index:20;display:none;font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}.sidebar{position:static;max-height:none;display:flex;overflow-x:auto;gap:5px;padding:8px}.navtitle{display:none}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px 11px}.navbtn span:first-child{display:none}.col-3{grid-column:span 6}.col-4{grid-column:span 6}.col-5,.col-7,.col-8{grid-column:span 12}}
+@media(max-width:560px){.top{padding:17px 13px}.topright .status{display:none}.layout{padding:9px}.grid{gap:9px}.col-3,.col-4,.col-6{grid-column:span 12}.card{padding:14px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">
+ <div class="logo">TG</div><div><h1>TG COMMUNITY <span style="color:#75aaff">CONTROL CENTER</span></h1><p>Единая система правил, команды, клубов и модерации</p></div>
+ <div class="topright"><span class="status">● Локальная версия</span></div>
+</div></header>
+<div class="layout">
+<aside class="sidebar" aria-label="Навигация">
+ <div class="navtitle">Панель управления</div>
+ <button class="navbtn active" data-page="dashboard"><span>▦</span>Обзор</button>
+ <button class="navbtn" data-page="rules"><span>☷</span>Правила</button>
+ <button class="navbtn" data-page="punishments"><span>⚖</span>Наказания</button>
+ <button class="navbtn" data-page="staff"><span>♙</span>Иерархия команды</button>
+ <button class="navbtn" data-page="clubs"><span>♧</span>Клубы</button>
+ <button class="navbtn" data-page="applications"><span>✉</span>Заявки</button>
+ <button class="navbtn" data-page="reports"><span>⚑</span>Жалобы</button>
+ <button class="navbtn" data-page="modlog"><span>▤</span>Журнал модерации</button>
+ <button class="navbtn" data-page="faq"><span>?</span>Вопросы и ответы</button>
+ <button class="navbtn" data-page="settings"><span>⚙</span>Настройки и данные</button>
+</aside>
+<main>
+<section class="page active" id="dashboard">
+ <div class="heading"><div><h2>Обзор сообщества</h2><p>Главная панель управления TG Community</p></div><span class="pill green">Система готова</span></div>
+ <div class="grid">
+  <div class="card col-3"><div class="metricrow"><div><div class="metric" id="mApps">0</div><div class="metriclabel">Заявки</div></div><div class="metricicon">✉</div></div></div>
+  <div class="card col-3"><div class="metricrow"><div><div class="metric" id="mReports">0</div><div class="metriclabel">Жалобы</div></div><div class="metricicon">⚑</div></div></div>
+  <div class="card col-3"><div class="metricrow"><div><div class="metric" id="mLogs">0</div><div class="metriclabel">Записи журнала</div></div><div class="metricicon">▤</div></div></div>
+  <div class="card col-3"><div class="metricrow"><div><div class="metric" id="mClubs">0</div><div class="metriclabel">Клубы</div></div><div class="metricicon">♧</div></div></div>
+  <div class="card col-7"><h3>Быстрые действия</h3><p class="muted">Создавайте записи и переходите к основным разделам.</p><div class="actions"><button class="btn primary" data-go="modlog">＋ Записать наказание</button><button class="btn" data-go="applications">＋ Добавить заявку</button><button class="btn" data-go="clubs">＋ Создать клуб</button><button class="btn" data-go="reports">＋ Добавить жалобу</button></div></div>
+  <div class="card col-5"><h3>Порядок работы модерации</h3><div class="stack"><div class="rowitem"><div class="num">1</div><div><b>Проверить факт</b><p>Убедиться, что нарушение действительно было.</p></div></div><div class="rowitem"><div class="num">2</div><div><b>Выбрать меру</b><p>Учитывать тяжесть, повторность и контекст.</p></div></div><div class="rowitem"><div class="num">3</div><div><b>Зафиксировать</b><p>Записать причину, срок и ответственного.</p></div></div></div></div>
+  <div class="card col-12"><h3>Последние действия</h3><div id="recentLogs" class="stack"></div></div>
+ </div>
+ <div class="notice info">Данные сохраняются локально в браузере на этом устройстве. Для общей работы всей команды, реальной авторизации и автоматических действий в Telegram требуется серверная часть, база данных и Telegram Bot API.</div>
+</section>
+
+<section class="page" id="rules">
+ <div class="heading"><div><h2>Правила сообщества</h2><p>Обязательны для участников, команды и клубов.</p></div><button class="btn" id="printRules">Печать / PDF</button></div>
+ <div class="card" id="rulesContent"></div>
+ <div class="notice">Правила должны применяться одинаково ко всем. Исключения и спорные случаи рассматривает старшая администрация.</div>
+</section>
+
+<section class="page" id="punishments">
+ <div class="heading"><div><h2>Регламент наказаний</h2><p>Рекомендуемая шкала. Администрация может учитывать обстоятельства.</p></div></div>
+ <div class="grid">
+  <div class="card col-6"><h3>Мут — ограничение общения</h3><div class="stack">
+   <div class="rowitem"><span class="pill">10 минут</span><div><b>Лёгкий флуд</b><p>Повторяющиеся сообщения, чрезмерные символы.</p></div></div>
+   <div class="rowitem"><span class="pill">30 минут</span><div><b>Повторный флуд</b><p>Продолжение после просьбы остановиться.</p></div></div>
+   <div class="rowitem"><span class="pill yellow">1 час</span><div><b>Оскорбления / провокации</b><p>Нарушение общения, мешающее чату.</p></div></div>
+   <div class="rowitem"><span class="pill yellow">6 часов</span><div><b>Систематические нарушения</b><p>Повторение нарушений после санкций.</p></div></div>
+   <div class="rowitem"><span class="pill red">12–24 часа</span><div><b>Грубое нарушение</b><p>Серьёзное нарушение правил или многократный рецидив.</p></div></div>
+  </div></div>
+  <div class="card col-6"><h3>Варны — предупреждения</h3><div class="stack">
+   <div class="rowitem"><span class="pill yellow">1 варн</span><div><b>Первое официальное предупреждение</b><p>Нарушение средней тяжести или повторное нарушение.</p></div></div>
+   <div class="rowitem"><span class="pill yellow">2 варна</span><div><b>Повторное предупреждение</b><p>Нарушение после первого варна.</p></div></div>
+   <div class="rowitem"><span class="pill red">3 варна</span><div><b>Передача старшей администрации</b><p>Рассмотрение временного ограничения или бана.</p></div></div>
+  </div><div class="divider"></div><h3>Бан — удаление из сообщества</h3><p class="muted">Временный бан — за серьёзные или систематические нарушения. Постоянный бан — за угрозы, доксинг, мошенничество, вредоносные ссылки и обход блокировок. Решение фиксируется с доказательствами.</p></div>
+  <div class="card col-12"><h3>Принципы справедливой модерации</h3><div class="chiprow"><span class="pill green">Соразмерность</span><span class="pill green">Доказательства</span><span class="pill green">Единые стандарты</span><span class="pill green">Право на апелляцию</span><span class="pill green">Фиксация действий</span></div><p class="muted">Не выдавайте наказания из личной неприязни. При сомнениях передайте случай старшему модератору или администратору.</p></div>
+ </div>
+</section>
+
+<section class="page" id="staff">
+ <div class="heading"><div><h2>Иерархия команды</h2><p>Полномочия, обязанности и порядок эскалации.</p></div></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Должность</th><th>Основные обязанности</th><th>Полномочия</th><th>Кому подчиняется</th></tr></thead><tbody id="staffTable"></tbody></table></div></div>
+ <div class="grid">
+  <div class="card col-6"><h3>Правила для всей команды</h3><ul class="muted"><li>Не злоупотреблять должностью и не угрожать участникам.</li><li>Не раскрывать приватную информацию и внутренние обсуждения.</li><li>Не выдавать наказания без понятной причины.</li><li>Передавать сложные случаи на следующий уровень.</li><li>Сообщать о конфликте интересов.</li></ul></div>
+  <div class="card col-6"><h3>Лестница рассмотрения</h3><div class="stack"><div class="rowitem"><div class="num">1</div><div><b>Младший модератор</b><p>Обычные нарушения и помощь участникам.</p></div></div><div class="rowitem"><div class="num">2</div><div><b>Старший модератор</b><p>Повторные нарушения и контроль младших.</p></div></div><div class="rowitem"><div class="num">3</div><div><b>Младший администратор</b><p>Сложные жалобы и проверка модерации.</p></div></div><div class="rowitem"><div class="num">4</div><div><b>Старший администратор / владелец</b><p>Апелляции, назначения и окончательные решения.</p></div></div></div></div>
+ </div>
+</section>
+
+<section class="page" id="clubs">
+ <div class="heading"><div><h2>Управление клубами</h2><p>Реестр клубов, руководителей и их тематики.</p></div></div>
+ <div class="card"><h3>Добавить клуб</h3><form id="clubForm"><div class="formgrid">
+  <div><label>Название клуба *</label><input id="clubName" required maxlength="70" placeholder="Например, Gaming Club"></div>
+  <div><label>Руководитель *</label><input id="clubLeader" required maxlength="70" placeholder="@username"></div>
+  <div><label>Тематика</label><input id="clubTopic" maxlength="80" placeholder="Игры, общение, творчество..."></div>
+  <div><label>Статус</label><select id="clubStatus"><option>Активен</option><option>Набор участников</option><option>На паузе</option></select></div>
+  <div class="full"><label>Описание и правила клуба</label><textarea id="clubDesc" maxlength="700" placeholder="Краткое описание клуба"></textarea></div>
+ </div><div class="actions"><button class="btn primary">＋ Сохранить клуб</button></div></form></div>
+ <div class="card"><div class="searchbar"><input id="clubSearch" placeholder="Поиск по клубам..."></div><div id="clubList"></div></div>
+ <div class="notice">Правила клуба дополняют, но не отменяют общие правила сообщества. Руководитель клуба отвечает за порядок и передаёт серьёзные инциденты администрации.</div>
+</section>
+
+<section class="page" id="applications">
+ <div class="heading"><div><h2>Заявки в команду</h2><p>Регистрация, рассмотрение и статус заявок.</p></div></div>
+ <div class="card"><form id="appForm"><div class="formgrid">
+  <div><label>Имя / Telegram *</label><input id="appUser" required maxlength="70" placeholder="@username"></div>
+  <div><label>Желаемая должность</label><select id="appRole"><option>Помощник</option><option>Вет-модератор</option><option>Младший модератор</option><option>Старший модератор</option><option>Младший администратор</option><option>Старший администратор</option><option>Куратор клуба</option></select></div>
+  <div><label>Опыт (необязательно)</label><input id="appExperience" maxlength="150"></div>
+  <div><label>Статус заявки</label><select id="appStatus"><option>Новая</option><option>На рассмотрении</option><option>Одобрена</option><option>Отклонена</option></select></div>
+  <div class="full"><label>Почему хотите вступить? *</label><textarea id="appReason" required maxlength="1000"></textarea></div>
+ </div><div class="actions"><button class="btn primary">＋ Добавить заявку</button></div></form></div>
+ <div class="card"><div class="searchbar"><input id="appSearch" placeholder="Поиск заявок..."><select id="appFilter" style="max-width:190px"><option value="">Все статусы</option><option>Новая</option><option>На рассмотрении</option><option>Одобрена</option><option>Отклонена</option></select></div><div id="appList"></div></div>
+</section>
+
+<section class="page" id="reports">
+ <div class="heading"><div><h2>Жалобы и апелляции</h2><p>Фиксируйте обращения и контролируйте их рассмотрение.</p></div></div>
+ <div class="card"><form id="reportForm"><div class="formgrid">
+  <div><label>На кого жалоба *</label><input id="reportTarget" required maxlength="70"></div>
+  <div><label>Кто подал жалобу</label><input id="reportAuthor" maxlength="70"></div>
+  <div><label>Тип обращения</label><select id="reportType"><option>Жалоба на участника</option><option>Жалоба на модератора</option><option>Апелляция наказания</option><option>Другое</option></select></div>
+  <div><label>Статус</label><select id="reportStatus"><option>Новая</option><option>Проверяется</option><option>Решена</option><option>Отклонена</option></select></div>
+  <div class="full"><label>Описание ситуации *</label><textarea id="reportDesc" required maxlength="1200"></textarea></div>
+  <div class="full"><label>Ссылка на доказательства</label><input id="reportLink" type="url" placeholder="https://..."></div>
+ </div><div class="actions"><button class="btn primary">＋ Добавить обращение</button></div></form></div>
+ <div class="card"><div class="searchbar"><input id="reportSearch" placeholder="Поиск жалоб..."><select id="reportFilter" style="max-width:190px"><option value="">Все статусы</option><option>Новая</option><option>Проверяется</option><option>Решена</option><option>Отклонена</option></select></div><div id="reportList"></div></div>
+</section>
+
+<section class="page" id="modlog">
+ <div class="heading"><div><h2>Журнал модерации</h2><p>История наказаний и решений команды.</p></div><button class="btn" id="exportLogs">Экспорт CSV</button></div>
+ <div class="card"><form id="logForm"><div class="formgrid">
+  <div><label>Участник *</label><input id="logUser" required maxlength="70" placeholder="@username"></div>
+  <div><label>Наказание</label><select id="logAction"><option>Предупреждение</option><option>Мут 10 минут</option><option>Мут 30 минут</option><option>Мут 1 час</option><option>Мут 6 часов</option><option>Мут 12 часов</option><option>Варн</option><option>Временный бан</option><option>Постоянный бан</option><option>Снятие наказания</option><option>Другое</option></select></div>
+  <div><label>Модератор *</label><input id="logModerator" required maxlength="70"></div>
+  <div><label>Дата и время</label><input id="logDate" type="datetime-local"></div>
+  <div class="full"><label>Причина *</label><textarea id="logReason" required maxlength="800"></textarea></div>
+  <div class="full"><label>Доказательства / ссылка</label><input id="logProof" type="url" placeholder="https://..."></div>
+ </div><div class="actions"><button class="btn primary">＋ Добавить запись</button></div></form></div>
+ <div class="card"><div class="searchbar"><input id="logSearch" placeholder="Поиск по участнику, модератору или причине..."><button class="btn" id="clearLogs">Очистить журнал</button></div><div id="logList"></div></div>
+</section>
+
+<section class="page" id="faq">
+ <div class="heading"><div><h2>Частые вопросы</h2><p>Краткие ответы для участников и команды.</p></div></div>
+ <div id="faqList" class="stack"></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="heading"><div><h2>Настройки и данные</h2><p>Резервное копирование локальной информации.</p></div></div>
+ <div class="grid">
+  <div class="card col-6"><h3>Название сообщества</h3><label>Название</label><input id="communityName" maxlength="70" value="TG Community"><label>Короткое описание</label><input id="communityDesc" maxlength="120" value="Правила, команда и клубы"><div class="actions"><button class="btn primary" id="saveBrand">Сохранить оформление</button></div></div>
+  <div class="card col-6"><h3>Резервная копия</h3><p class="muted">Экспортируйте записи, чтобы перенести их на другое устройство или восстановить позже.</p><div class="actions"><button class="btn primary" id="backup">Скачать резервную копию JSON</button><label class="btn" style="margin:0">Импорт JSON<input id="restore" type="file" accept=".json,application/json" hidden></label></div></div>
+  <div class="card col-12"><h3>Важные ограничения версии</h3><ul class="muted"><li>Это готовый статический сайт для GitHub Pages; он работает без сборки и дополнительных библиотек.</li><li>Заявки, клубы, жалобы и журнал сохраняются в localStorage текущего браузера.</li><li>Данные не синхронизируются между устройствами и не видны другим администраторам автоматически.</li><li>Нет настоящих аккаунтов, проверки прав доступа, Telegram-бота или автоматической выдачи мутов/банов.</li><li>Для общей панели нужен backend (например, Supabase) с правилами доступа и отдельная интеграция Telegram Bot API.</li></ul><div class="notice dangerbox">Не храните здесь пароли, токены ботов, личные данные участников или конфиденциальные доказательства. Локальная панель не является защищённой системой доступа.</div><div class="actions"><button class="btn red" id="resetAll">Сбросить все локальные данные</button></div></div>
+ </div>
+</section>
+</main></div>
+<footer>TG Community Control Center • Версия 10.0 • Сделано для GitHub Pages</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), KEY='tgcc-v10-data';
+const defaults={apps:[],reports:[],logs:[],clubs:[],brand:{name:'TG Community',desc:'Правила, команда и клубы'}};
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...x,brand:{...defaults.brand,...(x.brand||{})}}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function dateNow(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+const staff=[
+['Владелец','Полное управление проектом, утверждение структуры и правил, назначение старшей администрации.','Все решения и настройки проекта','—'],
+['Заместитель владельца','Помощь владельцу, контроль старшей администрации, координация важных процессов.','Управленческие решения в рамках делегированных прав','Владелец'],
+['Старший администратор','Рассмотрение апелляций, контроль администраторов, решение сложных конфликтов.','Сложные санкции, проверка и корректировка решений','Владелец / заместитель'],
+['Младший администратор','Проверка жалоб, помощь старшим модераторам, контроль порядка.','Рассмотрение обычных жалоб, эскалация сложных случаев','Старший администратор'],
+['Старший модератор','Контроль модераторов, разбор повторных нарушений, обучение младшего состава.','Санкции по регламенту, проверка действий младших','Администрация'],
+['Младший модератор','Повседневная модерация, помощь участникам, фиксация нарушений.','Предупреждения и стандартные санкции по регламенту','Старший модератор'],
+['Вет-модератор','Опытный модератор-наставник; помогает разбирать сложные ситуации и обучает команду.','Консультации и полномочия, отдельно выданные администрацией','Старший модератор / администрация'],
+['Помощник модерации','Принимает обращения, сообщает о нарушениях, помогает новичкам.','Без самостоятельных серьёзных санкций','Модераторы'],
+['Куратор клуба','Следит за клубом, участниками, мероприятиями и внутренними правилами.','Управление клубом в пределах общих правил','Администрация']
+];
+const ruleGroups=[
+['Общение и уважение',['Уважайте участников и команду. Оскорбления, травля, унижение и целенаправленные провокации запрещены.','Не разжигайте конфликты и не переходите на личности. Спорьте по теме и уважайте границы других.','Не выдавайте себя за владельца, администратора, модератора или другого участника.']],
+['Сообщения и контент',['Запрещены флуд, спам, массовые повторения, бессмысленные символы и злоупотребление упоминаниями.','Реклама, приглашения и ссылки публикуются только с разрешения администрации.','Не размещайте вредоносные файлы, мошеннические ссылки, фишинг или заведомо обманные предложения.']],
+['Безопасность и приватность',['Запрещено публиковать чужие личные данные, адреса, номера, приватные переписки и материалы без согласия.','Запрещены угрозы, преследование, шантаж и попытки навредить участникам.','Не пытайтесь обходить муты, баны, ограничения или решения администрации через дополнительные аккаунты.']],
+['Порядок сообщества',['Соблюдайте тематику чата, указания команды и правила мероприятий.','Не злоупотребляйте ботами, командами, техническими возможностями и жалобами.','Соблюдайте правила клубов. Клубные правила не могут противоречить основным правилам сообщества.','При несогласии с наказанием подайте спокойную апелляцию с фактами и доказательствами.']]
+];
+function renderRules(){let n=0;$('rulesContent').innerHTML=ruleGroups.map(([title,items])=>`<div class="rulecategory">${esc(title)}</div>`+items.map(x=>`<div class="rowitem"><div class="num">${++n}</div><div>${esc(x)}</div></div>`).join('')).join('')}
+function renderStaff(){$('staffTable').innerHTML=staff.map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join('')}
+function renderClubs(){const q=$('clubSearch').value.toLowerCase();const a=data.clubs.filter(x=>(x.name+x.leader+x.topic).toLowerCase().includes(q));$('clubList').innerHTML=a.length?a.map(x=>`<div class="rowitem"><div class="metricicon">♧</div><div style="flex:1"><b>${esc(x.name)}</b> <span class="pill">${esc(x.status)}</span><p>${esc(x.topic||'Без тематики')} • Руководитель: ${esc(x.leader)}</p><p>${esc(x.desc||'Описание не добавлено')}</p></div><button class="btn red small" data-del="clubs" data-id="${x.id}">Удалить</button></div>`).join(''):'<div class="empty">Клубы пока не добавлены.</div>'}
+function renderApps(){const q=$('appSearch').value.toLowerCase(),f=$('appFilter').value;const a=data.apps.filter(x=>(x.user+x.role+x.reason).toLowerCase().includes(q)&&(!f||x.status===f));$('appList').innerHTML=a.length?a.map(x=>`<div class="rowitem"><div style="flex:1"><b>${esc(x.user)}</b> <span class="pill">${esc(x.role)}</span> <span class="pill ${x.status==='Одобрена'?'green':x.status==='Отклонена'?'red':'yellow'}">${esc(x.status)}</span><p>${esc(x.reason)}</p><p>Опыт: ${esc(x.exp||'Не указан')} • ${esc(x.date)}</p><div class="actions"><button class="btn small" data-status="На рассмотрении" data-id="${x.id}" data-type="apps">На рассмотрении</button><button class="btn green small" data-status="Одобрена" data-id="${x.id}" data-type="apps">Одобрить</button><button class="btn red small" data-status="Отклонена" data-id="${x.id}" data-type="apps">Отклонить</button><button class="btn ghost small" data-del="apps" data-id="${x.id}">Удалить</button></div></div></div>`).join(''):'<div class="empty">Заявок не найдено.</div>'}
+function renderReports(){const q=$('reportSearch').value.toLowerCase(),f=$('reportFilter').value;const a=data.reports.filter(x=>(x.target+x.author+x.desc+x.type).toLowerCase().includes(q)&&(!f||x.status===f));$('reportList').innerHTML=a.length?a.map(x=>`<div class="rowitem"><div style="flex:1"><b>${esc(x.type)}: ${esc(x.target)}</b> <span class="pill ${x.status==='Решена'?'green':x.status==='Отклонена'?'red':'yellow'}">${esc(x.status)}</span><p>${esc(x.desc)}</p><p>Автор: ${esc(x.author||'Не указан')} • ${esc(x.date)} ${x.link?`• <a href="${esc(x.link)}" target="_blank" rel="noopener">Доказательства</a>`:''}</p><div class="actions"><button class="btn small" data-status="Проверяется" data-id="${x.id}" data-type="reports">Проверяется</button><button class="btn green small" data-status="Решена" data-id="${x.id}" data-type="reports">Решена</button><button class="btn red small" data-status="Отклонена" data-id="${x.id}" data-type="reports">Отклонить</button><button class="btn ghost small" data-del="reports" data-id="${x.id}">Удалить</button></div></div></div>`).join(''):'<div class="empty">Обращений не найдено.</div>'}
+function renderLogs(){const q=$('logSearch').value.toLowerCase();const a=data.logs.filter(x=>(x.user+x.mod+x.action+x.reason).toLowerCase().includes(q));$('logList').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>Дата</th><th>Участник</th><th>Действие</th><th>Модератор</th><th>Причина</th><th></th></tr></thead><tbody>${a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.user)}</b></td><td><span class="pill">${esc(x.action)}</span></td><td>${esc(x.mod)}</td><td>${esc(x.reason)}${x.proof?`<br><a href="${esc(x.proof)}" target="_blank" rel="noopener">Доказательства</a>`:''}</td><td><button class="btn red small" data-del="logs" data-id="${x.id}">×</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Записей пока нет.</div>'}
+function renderRecent(){const a=data.logs.slice(-5).reverse();$('recentLogs').innerHTML=a.length?a.map(x=>`<div class="rowitem"><div class="num">✓</div><div><b>${esc(x.user)} — ${esc(x.action)}</b><p>${esc(x.reason)} • ${esc(x.mod)} • ${esc(x.date)}</p></div></div>`).join(''):'<div class="empty">Здесь появятся последние действия модерации.</div>'}
+function renderAll(){$('mApps').textContent=data.apps.length;$('mReports').textContent=data.reports.length;$('mLogs').textContent=data.logs.length;$('mClubs').textContent=data.clubs.length;renderClubs();renderApps();renderReports();renderLogs();renderRecent();document.title=(data.brand.name||'TG Community')+' — Control Center';}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('clubForm').addEventListener('submit',e=>{e.preventDefault();data.clubs.push({id:id(),name:$('clubName').value.trim(),leader:$('clubLeader').value.trim(),topic:$('clubTopic').value.trim(),status:$('clubStatus').value,desc:$('clubDesc').value.trim(),date:new Date().toLocaleString('ru-RU')});e.target.reset();save();toast('Клуб добавлен')});
+$('appForm').addEventListener('submit',e=>{e.preventDefault();data.apps.push({id:id(),user:$('appUser').value.trim(),role:$('appRole').value,exp:$('appExperience').value.trim(),status:$('appStatus').value,reason:$('appReason').value.trim(),date:new Date().toLocaleString('ru-RU')});e.target.reset();save();toast('Заявка добавлена')});
+$('reportForm').addEventListener('submit',e=>{e.preventDefault();data.reports.push({id:id(),target:$('reportTarget').value.trim(),author:$('reportAuthor').value.trim(),type:$('reportType').value,status:$('reportStatus').value,desc:$('reportDesc').value.trim(),link:$('reportLink').value.trim(),date:new Date().toLocaleString('ru-RU')});e.target.reset();save();toast('Обращение добавлено')});
+$('logDate').value=dateNow();
+$('logForm').addEventListener('submit',e=>{e.preventDefault();data.logs.push({id:id(),user:$('logUser').value.trim(),action:$('logAction').value,mod:$('logModerator').value.trim(),date:$('logDate').value?new Date($('logDate').value).toLocaleString('ru-RU'):new Date().toLocaleString('ru-RU'),reason:$('logReason').value.trim(),proof:$('logProof').value.trim()});e.target.reset();$('logDate').value=dateNow();save();toast('Запись добавлена')});
+document.addEventListener('click',e=>{const del=e.target.closest('[data-del]');if(del){const k=del.dataset.del;if(confirm('Удалить эту запись?')){data[k]=data[k].filter(x=>x.id!==del.dataset.id);save();toast('Запись удалена')}return}const st=e.target.closest('[data-status]');if(st){const item=data[st.dataset.type].find(x=>x.id===st.dataset.id);if(item){item.status=st.dataset.status;save();toast('Статус обновлён')}}});
+['clubSearch','appSearch','appFilter','reportSearch','reportFilter','logSearch'].forEach(k=>$(k).addEventListener('input',()=>({clubSearch:renderClubs,appSearch:renderApps,appFilter:renderApps,reportSearch:renderReports,reportFilter:renderReports,logSearch:renderLogs}[k])()));
+$('clearLogs').addEventListener('click',()=>{if(confirm('Удалить весь журнал модерации?')){data.logs=[];save();toast('Журнал очищен')}});
+$('exportLogs').addEventListener('click',()=>{const rows=[['Дата','Участник','Действие','Модератор','Причина','Доказательства'],...data.logs.map(x=>[x.date,x.user,x.action,x.mod,x.reason,x.proof])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'tg-community-moderation.csv');});
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('backup').addEventListener('click',()=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'tg-community-backup.json'));
+$('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.apps)||!Array.isArray(x.logs)||!Array.isArray(x.reports)||!Array.isArray(x.clubs))throw Error('bad');data={...structuredClone(defaults),...x};save();toast('Резервная копия восстановлена')}catch(_){alert('Не удалось импортировать файл. Проверьте, что это резервная копия TG Community.')}e.target.value=''});
+$('saveBrand').addEventListener('click',()=>{data.brand={name:$('communityName').value.trim()||'TG Community',desc:$('communityDesc').value.trim()};save();toast('Настройки сохранены')});
+$('resetAll').addEventListener('click',()=>{if(confirm('Точно удалить все заявки, жалобы, клубы и записи журнала на этом устройстве? Это действие нельзя отменить.')){data=structuredClone(defaults);save();toast('Локальные данные сброшены')}});
+$('printRules').addEventListener('click',()=>window.print());
+const faqs=[
+['Как получить наказание?','Модератор должен указать конкретное правило и причину. Если вы не согласны, спокойно подайте апелляцию.'],
+['Куда обратиться с жалобой?','Используйте раздел «Жалобы и апелляции». Укажите участников, описание и доступные доказательства.'],
+['Кто может менять правила?','Правила утверждает владелец или уполномоченная старшая администрация.'],
+['Может ли младший модератор выдать постоянный бан?','Нет. Серьёзные санкции и спорные случаи передаются старшей администрации, если отдельные полномочия не утверждены владельцем.'],
+['Как создать клуб?','Добавьте название, руководителя, тематику и описание в разделе «Клубы». Клуб обязан соблюдать общие правила.'],
+['Где сохраняются записи?','В локальном хранилище браузера на текущем устройстве. Экспортируйте резервную копию в разделе «Настройки и данные».'],
+['Работает ли сайт как Telegram-бот?','Нет. Сайт — панель управления и учёта. Для команд Telegram и автоматической модерации нужна отдельная серверная интеграция с Bot API.'],
+['Видят ли другие администраторы мои изменения?','Нет, локальные изменения доступны только в этом браузере. Для общей панели требуется подключить сервер и базу данных.']
+];
+$('faqList').innerHTML=faqs.map(([q,a])=>`<details class="card"><summary style="cursor:pointer;font-weight:750">${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join('');
+$('communityName').value=data.brand.name;$('communityDesc').value=data.brand.desc;
+renderRules();renderStaff();renderAll();
+})();
+</script>
+</body></html>
